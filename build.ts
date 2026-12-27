@@ -98,3 +98,6 @@ output('_headers',`/*
   Strict-Transport-Security: max-age=86400
   Content-Security-Policy: default-src 'self'; base-uri 'none'; frame-ancestors 'none'; object-src 'none'; form-action 'none'`)
 output('_redirects','/security /privacy/#security 302\n/support /development/ 302\n/privacy-policy /privacy/ 301')
+const revision = process.env.WORKERS_CI_COMMIT_SHA || process.env.GITHUB_SHA || 'local'
+if(revision !== 'local' && !/^[0-9a-f]{40}$/.test(revision)) throw Error('Invalid site revision')
+output('revision.txt',revision)
