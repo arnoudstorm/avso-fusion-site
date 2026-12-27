@@ -1,0 +1,1 @@
+{"name":"avso-fusion-site","private":true,"type":"module","scripts":{"build":"node build.ts","test":"node test.ts"},"devDependencies":{"axe-core":"4.11.1","playwright":"1.58.2","wrangler":"4.177.0"}}
