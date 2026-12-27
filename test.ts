@@ -26,7 +26,7 @@ try{
    const u=new URL(href)
    if(u.origin===base) {
     assert(files.has(u.pathname)||existsSync('dist'+u.pathname),href)
-    if(u.hash)assert(await page.locator(u.hash).count())
+    if(u.hash)assert(readFileSync("dist"+u.pathname+"index.html","utf8").includes(`id="${u.hash.slice(1)}"`),href)
    }else assert(['mailto:','https:'].includes(u.protocol))
   }
   await page.addScriptTag({path:'node_modules/axe-core/axe.min.js'})
@@ -52,3 +52,7 @@ import worker from './worker.js'
 const redirected=await worker.fetch(new Request('http://fusion.avsoftwareops.com/privacy/?a=1'),{})
 assert.equal(redirected.status,308)
 assert.equal(redirected.headers.get('location'),'https://fusion.avsoftwareops.com/privacy/?a=1')
+const privacy=readFileSync('dist/privacy/index.html','utf8')
+assert(privacy.includes('id="security"'))
+assert(privacy.includes('mailto:info@avsoftwareops.com'))
+assert(!/@(gmail|hotmail|outlook)\.com/i.test(privacy))
