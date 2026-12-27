@@ -48,3 +48,7 @@ try{
   console.log('Passed',path)
  }
 }finally{await browser.close();server.close()}
+import worker from './worker.js'
+const redirected=await worker.fetch(new Request('http://fusion.avsoftwareops.com/privacy/?a=1'),{})
+assert.equal(redirected.status,308)
+assert.equal(redirected.headers.get('location'),'https://fusion.avsoftwareops.com/privacy/?a=1')
